@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>母亲节快乐</title>
+<style>
+body {
+  margin:0; padding:0; font-family:'Arial',sans-serif; background:#ffe4e1; overflow:hidden;
+}
+
+/* 页面一 */
+#screen1 {
+  width:100%; height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  background:#fff0f5;
+}
+#screen1 img { width:150px; margin-bottom:30px; }
+#screen1 button {
+  font-size:22px; padding:12px 30px; border-radius:20px; border:none;
+  background:#ff6699; color:white; cursor:pointer; transition:0.2s;
+}
+#screen1 button:hover { transform:scale(1.1); }
+
+/* 页面二 */
+#screen2 { display:none; width:100%; height:100vh; background:#ffe4e1; display:flex; justify-content:center; align-items:center; }
+#card {
+  background:#fff; border-radius:20px; padding:30px; width:80%; max-width:500px; box-shadow:0 4px 20px rgba(0,0,0,0.1);
+}
+#message { font-size:20px; color:#ff3366; line-height:1.8; }
+
+/* 文字逐字动画 */
+.fadeInChar {
+  display:inline-block;
+  opacity:0;
+  transform:translateY(20px);
+  animation:fadeIn 0.5s forwards;
+}
+@keyframes fadeIn { to{ opacity:1; transform:translateY(0); } }
+
+/* 心形动画 */
+.heart {
+  position:absolute; width:20px; height:20px; background:red; transform:rotate(45deg);
+  animation:float 5s linear infinite;
+}
+.heart::before, .heart::after {
+  content:''; position:absolute; width:20px; height:20px; background:red; border-radius:50%;
+}
+.heart::before { top:-10px; left:0; } .heart::after { top:0; left:-10px; }
+@keyframes float {
+  0%{transform:translateY(0) rotate(45deg); opacity:1;}
+  100%{transform:translateY(-800px) rotate(45deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- 页面一 -->
+<div id="screen1">
+  <img src="https://i.imgur.com/3kXoZ1F.png" alt="信封">
+  <button onclick="enterScreen2()">拆开看看</button>
+</div>
+
+<!-- 页面二 -->
+<div id="screen2">
+  <div id="card">
+    <div id="message"></div>
+  </div>
+</div>
+
+<script>
+// 你提前写好的文字
+const messageText = "亲爱的妈妈：母亲节快乐❤你把我从一个小小的人培养成一个有独立人格的青年，在我犯错时批评我，在我勇敢时表扬我，在我失落时鼓励我。虽然在你批评我的时候我会觉得讨厌你，在你打我时觉得委屈，但是我还是特别感谢你愿意一遍遍的包容我。岁月催老了您的容颜，却从未改变您爱我的初心。全世界最好的妈妈，愿时光温柔待您，岁岁安康，万事顺意，我会一直陪着您。妈妈我爱你！母亲节快乐！";
+
+// 页面切换
+function enterScreen2(){
+  document.getElementById('screen1').style.display='none';
+  document.getElementById('screen2').style.display='flex';
+  showMessage(messageText);
+}
+
+// 文字逐字显示
+function showMessage(text){
+  const container = document.getElementById('message');
+  container.innerHTML='';
+  let i=0;
+  const interval = setInterval(()=>{
+    const span = document.createElement('span');
+    span.className='fadeInChar';
+    span.textContent=text[i];
+    container.appendChild(span);
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  }, 100); // 每100ms显示一个字
+}
+
+// 背景漂浮心形
+function createHeart(){
+  const heart = document.createElement('div');
+  heart.className='heart';
+  heart.style.left = Math.random()*window.innerWidth+'px';
+  heart.style.width = 20 + Math.random()*20 +'px';
+  heart.style.height = heart.style.width;
+  heart.style.animationDuration = (4 + Math.random()*3)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
